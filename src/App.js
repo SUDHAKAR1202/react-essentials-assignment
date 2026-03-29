@@ -1,24 +1,17 @@
-import logo from './logo.svg';
+import { BrowserRouter } from "react-router-dom";
+import AppRoutes from "./routing/AppRoutes";
+import Navbar from "./components/Navbar";
 import './App.css';
+import { AuthProvider } from "./auth-system/AuthContext";
 
 function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <AuthProvider>
+   <BrowserRouter>
+   <Navbar />
+   <AppRoutes />
+   </BrowserRouter>
+   </AuthProvider>
   );
 }
 
